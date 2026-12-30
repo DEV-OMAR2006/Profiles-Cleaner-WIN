@@ -9,6 +9,10 @@
 # - os
 # - sys
 # - ctypes
+# - winreg
+# - json
+# - stat
+# - time
 
 # System Requirements:
 # - Windows 10 / Windows 11 / Windows Server

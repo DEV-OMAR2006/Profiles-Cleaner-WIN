@@ -1,7 +1,7 @@
-[![Download Demo](https://img.shields.io/badge/Download-v2.0_Evaluation_EXE-blue?style=for-the-badge&logo=windows)](https://github.com/DEV-OMAR2006/Profiles-Cleaner-WIN/releases/latest)
+[![Download Demo](https://img.shields.io/badge/Download-v2.1_Evaluation_EXE-blue?style=for-the-badge&logo=windows)](https://github.com/DEV-OMAR2006/Profiles-Cleaner-WIN/releases/latest)
 # Windows Profile Cleaner
 
-A lightweight desktop utility designed to manage and clean cached user profiles on shared computers, freeing drive space without damaging the Windows registry.
+A lightweight desktop utility designed to manage and clean cached user profiles and junk files on shared computers, freeing drive space without damaging the Windows registry.
 
 ---
 
@@ -81,14 +81,36 @@ for root_dir, dirs, files in os.walk(folder):
 
 - Post-execution synchronization: Refreshes profile tables automatically after task completion to mirror active disk state.
 
+### Phase 5: Junk Cleanup, Account Protection & Bilingual Interface (v2.1)
+Version 2.1 extends the tool beyond profiles to general disk cleanup, and tightens the rules on what can never be deleted.
+
+Key Additions:
+- Junk Files tab: Measures and cleans temporary files, the Recycle Bin, downloaded Windows updates, the Delivery Optimization cache, and error reports for all users.
+
+- Account protection: Local accounts and members of the Administrators group are excluded at the scan stage by SID. If the protected accounts cannot be read, the scan stops and nothing is listed:
+
+```powershell
+Get-CimInstance Win32_UserProfile |
+    Where-Object { -not $_.Special -and $skip -notcontains $_.SID }
+```
+- Safe file sweeps: Skips files in use and files from the last 24 hours (except the Delivery Optimization cache), and never follows links, so a redirected folder cannot lead the cleanup into a system directory.
+
+- Clear confirmation: Shows the number of profiles, total size, active filter, and account names before any deletion, with "No" as the default answer.
+
+- Live progress: Displays the percentage, current item, and estimated time remaining, weighted by profile size.
+
+- Arabic / English interface: Switches language instantly from Settings and remembers the choice.
+
+- Built-in help: Opens an illustrated guide inside the program with numbered buttons for each tab.
+
 Technical Specifications
 - User Interface: Python 3 (Tkinter / TTK)
 
-- System Interface: PowerShell CIM instances `(Win32_UserProfile)`
+- System Interface: PowerShell CIM instances `(Win32_UserProfile)`, Windows Registry `(winreg)`
 
 - Concurrency: Python threading `(Thread, Event)`
 
-- Filesystem Operations: `os.walk, shutil.disk_usage, subprocess`
+- Filesystem Operations: `os.walk, os.scandir, shutil.disk_usage, subprocess`
 
 ## Features & Demonstrations
 
@@ -125,8 +147,31 @@ Allows administrators to manually highlight specific accounts from the table and
 
 ![Selected Delete Demo](demo/Selected.gif)
 
+---
+
+### 6. Junk Files Cleanup
+Calculates how much space each junk category is using, then cleans only the checked ones.
+
+![Junk Files Demo](demo/Junk.gif)
+
+---
+
+### 7. Arabic & English Interface
+Switches the whole interface between English and Arabic from the Settings window without restarting.
+
+![Language Demo](demo/Language.gif)
+
+---
+
+### 8. Built-in Help
+Explains each tab with annotated pictures and a numbered legend, in both languages.
+
+![Help Demo](demo/Help.gif)
+
 
 Author
 Omar Alzamel
 
 Technical Support & Systems Automation
+
+*Original idea, design, and development (v0.1 – v2.0) by Omar Alzamel. Version 2.1 was developed with AI assistance (Claude).*
